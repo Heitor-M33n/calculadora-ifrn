@@ -1,94 +1,78 @@
-import { useState } from "react";
+import { use, useState } from "react";
 import NotaInput from "./NotaInput";
-import Resultado from "./Resultado";
+import Botao from "./Botao";
 
-function Calculadora() {
-    const [notas, setNotas] = useState({
-        primeiro: "",
-        segundo: "",
-        terceiro: "",
-        quarto: ""
-    });
+function Calculadora () {
+  const [n1, setn1] = useState(0);
+  const [n2, setn2] = useState(0);
+  const [n3, setn3] = useState(0);
+  const [n4, setn4] = useState(0);
 
-    const [resultado, setResultado] = useState({
-        media: null,
-        situacao: "",
-        notaFinal: null
-    });
+  const [media, setMedia] = useState(null)
+  const [situacao, setSituacao] = useState('')
+  const [notaFinal, setNotaFinal] = useState(null)
 
-    function alterarNota(bimestre, valor) {
-        setNotas({
-            ...notas,
-            [bimestre]: valor
-        });
+  function calcularMedia() {
+    const m = (n1 * 2 + n2 * 2 + n3 * 3 + n4 * 3) / 10;
+
+    let s;
+    let nf = null;
+
+    if (m >= 60) {
+      s = "Aprovado";
+    } else if (m >= 20) {
+      s = "Prova Final";
+      nf = 120 - m;
+    } else {
+      s = "Reprovado";
     }
 
-    function calcularMedia() {
-        const n1 = Number(notas.primeiro);
-        const n2 = Number(notas.segundo);
-        const n3 = Number(notas.terceiro);
-        const n4 = Number(notas.quarto);
+    return [m, s, nf]
+  }
 
-        const media = (n1 * 2 + n2 * 2 + n3 * 3 + n4 * 3) / 10;
+  function atualizar_media() {
+    const [m, s, nf] = calcularMedia();
+    setMedia(m);
+    setSituacao(s);
+    setNotaFinal(nf)
+  }
 
-        let situacao;
-        let notaFinal = null;
-
-        if (media >= 60) {
-            situacao = "Aprovado";
-        } else if (media >= 20) {
-            situacao = "Prova Final";
-            notaFinal = 120 - media;
-        } else {
-            situacao = "Reprovado";
-        }
-
-        setResultado({
-            media: media,
-            situacao: situacao,
-            notaFinal: notaFinal
-        });
+  function validar_nota(n) {
+    if (n > 100) {
+      return 100
+    } else if (n < 0) {
+      return 0
+    } else {
+      return n
     }
+  }
+  return (
+    <>
+      <div className='div-input'>
+        <NotaInput 
+          bimestre={1}
+          valor={n1}
+          onChange={(e) => {setn1(validar_nota(e.target.value))}}/>
+        <NotaInput 
+          bimestre={2}
+          valor={n2}
+          onChange={(e) => {setn2(validar_nota(e.target.value))}}/>
+        <NotaInput 
+          bimestre={3}
+          valor={n3}
+          onChange={(e) => {setn3(validar_nota(e.target.value))}}/>
+        <NotaInput 
+          bimestre={4}
+          valor={n4}
+          onChange={(e) => {setn4(validar_nota(e.target.value))}}/>
+      </div>
 
-    return (
-        <div className="calculadora">
-            <h1>Calculadora de Média IFRN</h1>
+      <Botao onClick={() => {atualizar_media()}} texto='Calcular nota' />
 
-            <NotaInput
-                bimestre="1"
-                valor={notas.primeiro}
-                onChange={(e) => alterarNota("primeiro", e.target.value)}
-            />
-
-            <NotaInput
-                bimestre="2"
-                valor={notas.segundo}
-                onChange={(e) => alterarNota("segundo", e.target.value)}
-            />
-
-            <NotaInput
-                bimestre="3"
-                valor={notas.terceiro}
-                onChange={(e) => alterarNota("terceiro", e.target.value)}
-            />
-
-            <NotaInput
-                bimestre="4"
-                valor={notas.quarto}
-                onChange={(e) => alterarNota("quarto", e.target.value)}
-            />
-
-            <button onClick={calcularMedia}>
-                Calcular Média
-            </button>
-
-            <Resultado
-                media={resultado.media}
-                situacao={resultado.situacao}
-                notaFinal={resultado.notaFinal}
-            />
-        </div>
-    );
+      {media !== null && <><h2>Média Final: {media}</h2><h2>Situação: {situacao}</h2></>}
+      {notaFinal !== null && <h2>Nota necessária na prova final: {notaFinal}</h2>}
+    </>
+  )
 }
 
 export default Calculadora;

@@ -1,6 +1,6 @@
 function NotaInput({ bimestre, valor, onChange }) {
     return (
-        <div className="nota-input">
+        <div className="div-nota">
             <label>{bimestre}º bimestre</label>
 
             <input
