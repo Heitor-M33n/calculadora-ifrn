@@ -10,7 +10,7 @@ function App() {
         {/*Resultados aqui*/}
 
         <div className='div-input'>
-
+          {/*inputs aqui*/}
         </div>
 
         {/*Botão de calcular aqui*/}
