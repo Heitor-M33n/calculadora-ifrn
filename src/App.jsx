@@ -1,12 +1,10 @@
-import { useState } from 'react'
-import './App.css'
+import "./App.css";
+import Calculadora from "./components/Calculadora";
 
 function App() {
-  return (
-    <>
-      <p>First commit</p>
-    </>
-  )
+    return (
+        <Calculadora />
+    );
 }
 
-export default App
+export default App;
